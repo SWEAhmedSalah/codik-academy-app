@@ -1,0 +1,251 @@
+<div class="lab">
+  <div
+    class="tabs"
+    role="tablist"
+    [attr.aria-label]="text('Free lesson', 'درس مجاني')"
+    (keydown)="move($event)"
+  >
+    @for (t of tabs; track t[0]) {
+      <button
+        role="tab"
+        [id]="'tab-' + $index"
+        [attr.tabindex]="current === $index ? 0 : -1"
+        [attr.aria-selected]="current === $index"
+        [attr.aria-controls]="'panel-' + $index"
+        (click)="select($index)"
+      >
+        <ck-icon [name]="t[0]" />{{ text(t[1], t[2]) }}
+      </button>
+    }
+  </div>
+  @for (t of tabs; track t[0]) {
+    <div
+      role="tabpanel"
+      tabindex="0"
+      [hidden]="current !== $index"
+      [id]="'panel-' + $index"
+      [attr.aria-labelledby]="'tab-' + $index"
+    >
+      @if (current === $index) {
+        <div class="label">
+          <span>{{ text("Programming fundamentals", "أساسيات البرمجة") }}</span
+          ><strong>{{ text("Free lesson", "درس مجاني") }}</strong>
+        </div>
+        @switch (current) {
+          @case (0) {
+            <h2>
+              {{
+                text(
+                  "Even or odd? The remainder operator",
+                  "زوجي أم فردي؟ باقي القسمة"
+                )
+              }}
+            </h2>
+            <div class="media">
+              <video
+                #movie
+                width="960"
+                height="480"
+                poster="/codik/remainder.svg"
+                src="/codik/remainder.mp4"
+                [controls]="playing"
+                playsinline
+                preload="none"
+                [attr.aria-label]="
+                  text(
+                    'Silent animation showing seven and eight cubes grouped in pairs',
+                    'رسم متحرك صامت لتجميع سبعة وثمانية مكعبات في أزواج'
+                  )
+                "
+                aria-describedby="transcript"
+                (error)="videoError = true"
+              ></video>
+              @if (!playing && !videoError) {
+                <button
+                  class="play"
+                  (click)="play(movie)"
+                  [attr.aria-label]="
+                    text('Play lesson video', 'تشغيل فيديو الدرس')
+                  "
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M6 3v18l15-9Z" fill="currentColor" />
+                  </svg>
+                </button>
+              }
+            </div>
+            @if (videoError) {
+              <p role="alert">
+                {{
+                  text(
+                    "Video unavailable. Read the explanation below.",
+                    "الفيديو غير متاح. اقرأ الشرح أدناه."
+                  )
+                }}
+              </p>
+            }
+            <details>
+              <summary>
+                {{
+                  text(
+                    "Text description · 12 seconds",
+                    "وصف الفيديو · ١٢ ثانية"
+                  )
+                }}
+              </summary>
+              <p id="transcript">
+                {{
+                  text(
+                    "Seven cubes form three pairs with one left over. Eight cubes form four pairs with none left. The % operator returns that leftover amount.",
+                    "سبعة مكعبات تكوّن ثلاثة أزواج ويتبقى مكعب واحد. ثمانية مكعبات تكوّن أربعة أزواج ولا يتبقى شيء. يعطينا العامل % عدد المكعبات المتبقية."
+                  )
+                }}
+              </p>
+            </details>
+          }
+          @case (1) {
+            <h2>{{ text("What does % do?", "ماذا يفعل العامل %؟") }}</h2>
+            <p>
+              {{
+                text(
+                  "The remainder is what stays behind after making equal groups. Divide by two to make pairs. A remainder of zero means the number is even.",
+                  "باقي القسمة هو ما يتبقى بعد تكوين مجموعات متساوية. عند القسمة على اثنين نكوّن أزواجًا. إذا كان الباقي صفرًا فالعدد زوجي."
+                )
+              }}
+            </p>
+            <pre dir="ltr"><code><i>int</i> n = <b>{{reading}}</b>;
+<i>int</i> remainder = n % <b>2</b>;
+<i>boolean</i> even = remainder == <b>0</b>;</code></pre>
+            <div class="line">
+              <button class="action" (click)="reading = reading === 7 ? 8 : 7">
+                {{ text("Try", "جرّب") }} {{ reading === 7 ? 8 : 7 }}
+              </button>
+              <output dir="ltr"
+                >{{ reading }} % 2 = {{ reading % 2 }} ·
+                {{
+                  reading % 2 ? text("Odd", "فردي") : text("Even", "زوجي")
+                }}</output
+              >
+            </div>
+          }
+          @case (2) {
+            <fieldset>
+              <legend>
+                {{ text("What is the remainder?", "ما باقي القسمة؟") }}
+                <bdi dir="ltr">9 % 2</bdi>
+              </legend>
+              <div class="choices" dir="ltr">
+                @for (n of choices; track n) {
+                  <label
+                    ><input
+                      type="radio"
+                      name="remainder"
+                      [checked]="selected === n"
+                      (change)="selected = n"
+                      [disabled]="submitted"
+                    />{{ n }}</label
+                  >
+                }
+              </div>
+            </fieldset>
+            @if (!submitted) {
+              <button
+                class="action primary"
+                [disabled]="selected === null"
+                (click)="submitted = true"
+              >
+                {{ text("Submit answer", "إرسال الإجابة") }}
+              </button>
+            } @else {
+              <button
+                class="action"
+                (click)="selected = null; submitted = false"
+              >
+                {{ text("Retry", "إعادة المحاولة") }}
+              </button>
+            }
+            <p role="status">
+              @if (submitted) {
+                <strong [class.wrong]="selected !== 1">{{
+                  selected === 1
+                    ? text("Correct.", "إجابة صحيحة.")
+                    : text("Not quite.", "إجابة غير صحيحة.")
+                }}</strong>
+                {{
+                  text(
+                    "Four pairs use eight cubes. One remains, so 9 % 2 is 1.",
+                    "أربعة أزواج تستهلك ثمانية مكعبات. يتبقى مكعب واحد، إذن الباقي هو ١."
+                  )
+                }}
+              }
+            </p>
+          }
+          @case (3) {
+            @let ex = tasks[task];
+            <h2>{{ text(ex.title[0], ex.title[1]) }}</h2>
+            <p>{{ text(ex.prompt[0], ex.prompt[1]) }}</p>
+            <form (submit)="$event.preventDefault(); check()">
+              <label class="completion" dir="ltr"
+                ><code>return n %</code
+                ><input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="5"
+                  autocomplete="off"
+                  [attr.aria-label]="
+                    text('Missing divisor', 'المقسوم عليه الناقص')
+                  "
+                  placeholder="?"
+                  [value]="answer"
+                  (input)="answer = $any($event.target).value; verdict = null"
+                /><code>;</code></label
+              >
+              <p>
+                {{ text("Input → output", "المدخلات والمخرجات") }} &nbsp;
+                <bdi dir="ltr">{{ ex.sample }}</bdi>
+              </p>
+              <div class="line">
+                <button
+                  type="submit"
+                  class="action primary"
+                  [disabled]="!answer.trim()"
+                >
+                  {{ text("Check answer", "تحقق من الإجابة") }}</button
+                ><button type="button" (click)="reset()">
+                  {{ text("Reset", "إعادة الضبط") }}
+                </button>
+              </div>
+            </form>
+            <p role="status">
+              @if (verdict !== null) {
+                <strong [class.wrong]="!verdict">{{
+                  verdict
+                    ? text(
+                        "Correct! Task complete.",
+                        "إجابة صحيحة! اكتملت المهمة."
+                      )
+                    : text("Try again.", "حاول مجددًا.")
+                }}</strong>
+                @if (!verdict) {
+                  {{ text(ex.hint[0], ex.hint[1]) }}
+                }
+              } @else {
+                {{
+                  text(
+                    "Only the missing number is checked.",
+                    "نتحقق فقط من العدد الناقص."
+                  )
+                }}
+              }
+            </p>
+          }
+        }
+      }
+    </div>
+  }
+</div>

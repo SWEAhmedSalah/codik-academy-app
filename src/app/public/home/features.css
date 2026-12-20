@@ -1,0 +1,90 @@
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  align-items: center;
+  gap: 5%;
+  padding-inline-end: 4%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.feature img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.feature > div {
+  padding: 28px 0;
+}
+.feature h3 {
+  font-size: clamp(22px, 2vw, 30px);
+  margin-block: 10px;
+}
+.tags {
+  margin-block: 18px;
+  color: var(--muted);
+  font-size: var(--small);
+}
+summary {
+  font-size: 1.1rem;
+  font-weight: 750;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  padding: 20px 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover,
+.feature summary,
+details[open] summary {
+  color: var(--accent);
+}
+summary ck-icon {
+  transition: transform var(--speed);
+}
+details[open] summary ck-icon {
+  transform: rotate(180deg);
+}
+details {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+details[open] {
+  padding-bottom: 18px;
+}
+details p {
+  font-size: 0.96rem;
+  margin-bottom: 8px;
+}
+details a {
+  margin-top: 18px;
+}
+.feature summary {
+  padding: 12px 0;
+  font-size: 1rem;
+}
+.feature details {
+  padding: 0;
+}
+.feature button {
+  text-align: start;
+}
+@media (max-width: 760px) {
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .feature > div {
+    padding: 22px;
+  }
+  .feature img {
+    height: auto;
+  }
+}

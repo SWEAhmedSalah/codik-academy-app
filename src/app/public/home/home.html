@@ -1,0 +1,277 @@
+@if (catalog.demo) {
+  <p class="demo">
+    {{
+      text(
+        "Development preview · Contains illustrative catalog data",
+        "معاينة التطوير · تحتوي على بيانات توضيحية"
+      )
+    }}
+  </p>
+}
+<div class="hero">
+  <div class="wrap split">
+    <div class="pitch">
+      <p class="kicker">
+        <span></span
+        >{{ text("Learn. Practice. Build.", "تعلّم. تدرّب. ابنِ.") }}
+      </p>
+      <h1>
+        {{ text("Learn by doing.", "تعلّم بالتطبيق.") }}<br /><em>{{
+          text("Build real software.", "وابنِ برامج حقيقية.")
+        }}</em>
+      </h1>
+      <p class="intro">
+        {{
+          text(
+            "Master software engineering through video courses, interactive lessons, coding challenges, and real-world projects.",
+            "أتقن هندسة البرمجيات من خلال دورات الفيديو والدروس التفاعلية وتحديات البرمجة ومشاريع من واقع العمل."
+          )
+        }}
+      </p>
+      <div class="cta">
+        <button class="action primary" (click)="jump(courses)">
+          {{ text("Explore Courses", "استكشف الدورات") }}
+          <ck-icon name="arrow-right" />
+        </button>
+        <button class="action" (click)="lab.open(1)">
+          {{ text("Try a Free Lesson", "جرّب درسًا مجانيًا") }}
+        </button>
+      </div>
+    </div>
+    <ck-lesson #lab />
+  </div>
+</div>
+<section class="wrap block-space" id="topics" tabindex="-1">
+  <h2>{{ text("Explore topics", "استكشف المجالات") }}</h2>
+  <p>
+    {{
+      text(
+        "Start with a free sample in programming fundamentals. Other subjects are planned.",
+        "ابدأ بدرس مجاني في أساسيات البرمجة. نخطط لإضافة المجالات الأخرى لاحقًا."
+      )
+    }}
+  </p>
+  <ul class="topics">
+    @for (topic of topics; track topic[0]) {
+      <li>
+        @if ($first) {
+          <button (click)="jump(courses)">
+            <ck-icon [name]="topic[0]" />{{ text(topic[1], topic[2]) }}
+            <ck-icon name="arrow-up-right" />
+          </button>
+        } @else {
+          <ck-icon [name]="topic[0]" />{{ text(topic[1], topic[2]) }}
+        }
+      </li>
+    }
+  </ul>
+</section>
+<section class="wrap block-space" id="paths" tabindex="-1">
+  <h2>{{ text("Featured learning path", "مسار التعلّم المختار") }}</h2>
+  <ck-path [data]="catalog.path" (start)="lab.open($event)" />
+</section>
+<section class="wrap block-space" #courses id="courses" tabindex="-1">
+  <h2>{{ text("Explore courses", "استكشف الدورات") }}</h2>
+  <p>
+    {{
+      text(
+        "Try these standalone samples. Full courses are not listed yet.",
+        "جرّب هذه النماذج المستقلة. لم تُدرج الدورات الكاملة بعد."
+      )
+    }}
+  </p>
+  <div
+    class="filters"
+    role="group"
+    [attr.aria-label]="text('Filter courses', 'تصفية الدورات')"
+  >
+    @for (f of filters; track f[0]) {
+      <button
+        [attr.aria-pressed]="catalog.filter() === f[0]"
+        (click)="digits.open = false; catalog.filter.set(f[0])"
+      >
+        {{ text(f[1], f[2]) }}
+      </button>
+    }
+  </div>
+  <span class="sr-only" role="status"
+    >{{ text("Results", "النتائج") }} {{ catalog.results().length }}</span
+  >
+  <div class="collection">
+    @for (entry of catalog.results(); track entry.resource.action) {
+      <ck-learning-card [item]="entry.card">
+        @switch (entry.resource.action) {
+          @case ("preview") {
+            <p>{{ text("Development example only", "مثال للتطوير فقط") }}</p>
+          }
+          @case ("digit") {
+            <button class="open-link" (click)="jump(digits)">
+              {{ text("Read example", "اقرأ المثال")
+              }}<ck-icon name="book-open" />
+            </button>
+          }
+          @default {
+            <button
+              class="open-link"
+              (click)="lab.open(entry.resource.action === 'watch' ? 0 : 1)"
+            >
+              {{
+                entry.resource.action === "watch"
+                  ? text("Watch lesson", "شاهد الدرس")
+                  : text("Read lesson", "اقرأ الدرس")
+              }}<ck-icon name="arrow-up-right" />
+            </button>
+          }
+        }
+      </ck-learning-card>
+    }
+  </div>
+  @if (!catalog.results().length) {
+    <div class="empty">
+      <p>
+        {{
+          text(
+            "No premium courses are publicly listed yet.",
+            "لا توجد دورات مميزة مدرجة حاليًا."
+          )
+        }}
+      </p>
+      <button (click)="catalog.filter.set('free')">
+        {{ text("View free samples", "شاهد النماذج المجانية") }}
+      </button>
+    </div>
+  }
+  <details
+    #digits
+    class="digits"
+    tabindex="-1"
+    hidden
+    (toggle)="digits.hidden = !digits.open"
+  >
+    <summary>
+      {{ text("Extract the last digit", "استخراج رقم الآحاد") }}
+      <ck-icon name="x" />
+    </summary>
+    <p>
+      {{
+        text(
+          "Each group of ten ends in zero. Remove all full groups of ten and the remainder is the last digit. Change the number to try it.",
+          "ينتهي كل مضاعف للعشرة بصفر. احذف العشرات الكاملة لتحصل على رقم الآحاد. غيّر العدد وجرّب."
+        )
+      }}
+    </p>
+    <label
+      >{{ text("Positive integer", "عدد صحيح موجب") }}
+      <select (change)="number = +$any($event.target).value">
+        @for (n of [37, 80, 146]; track n) {
+          <option>{{ n }}</option>
+        }
+      </select></label
+    >
+    <output dir="ltr">{{ number }} % 10 = {{ number % 10 }}</output>
+    <button (click)="lab.open(3, 1)">
+      {{ text("Try the task", "جرّب التمرين") }}
+      <ck-icon name="arrow-up-right" />
+    </button>
+  </details>
+</section>
+<div class="band">
+  <section class="wrap block-space">
+    <h2>{{ text("How you’ll learn", "كيف تتعلّم؟") }}</h2>
+    <p>
+      {{
+        text(
+          "Try the first four steps in the free lesson. Project mentoring is a separate program inquiry.",
+          "جرّب الخطوات الأربع الأولى في الدرس المجاني. يمكنك الاستفسار بشكل منفصل عن إرشاد المشاريع."
+        )
+      }}
+    </p>
+    <ol class="journey">
+      @for (s of steps; track s[0]) {
+        <li>
+          <div><ck-icon [name]="s[0]" /> 0{{ $index + 1 }}</div>
+          <h3>{{ text(s[1], s[2]) }}</h3>
+          <p>{{ text(s[3], s[4]) }}</p>
+        </li>
+      }
+    </ol>
+    <button class="action" (click)="lab.open(2)">
+      {{ text("Try the quiz", "جرّب الاختبار") }}
+      <ck-icon name="arrow-up-right" />
+    </button>
+  </section>
+</div>
+<section class="wrap block-space duo" id="practice" tabindex="-1">
+  <div>
+    <h2>{{ text("Practice hub", "تمارين البرمجة") }}</h2>
+    <p>
+      {{
+        text(
+          "Two short exercises. Check a missing number instantly, without running code.",
+          "تمرينان قصيران. تحقّق من العدد الناقص فورًا دون تشغيل أي كود."
+        )
+      }}
+    </p>
+  </div>
+  <div>
+    @for (task of tasks; track task.answer) {
+      <div class="task">
+        <div>
+          <h3>{{ text(task.title[0], task.title[1]) }}</h3>
+          <p>
+            {{ text("Beginner · Remainders", "مبتدئ · باقي القسمة") }}
+            @if (lab.solved().has($index)) {
+              · {{ text("Completed", "مكتمل") }}
+            }
+          </p>
+        </div>
+        <button
+          class="action"
+          (click)="lab.open(3, $index)"
+          [attr.aria-label]="
+            text('Practice', 'تدرّب') +
+            ' · ' +
+            text(task.title[0], task.title[1])
+          "
+        >
+          {{ text("Practice", "تدرّب") }}<ck-icon name="arrow-up-right" />
+        </button>
+      </div>
+    }
+  </div>
+</section>
+<section class="wrap block-space duo" id="programs" tabindex="-1">
+  <div>
+    <h2>{{ text("Bootcamps & mentorship", "البوتكامبات والإرشاد") }}</h2>
+    <p>
+      {{
+        text(
+          "Looking for a study plan? Ask about the proposed Java Backend track or tell us what you want to build.",
+          "تبحث عن خطة دراسية؟ اسأل عن مسار تطوير الواجهات الخلفية المقترح بلغة جافا أو أخبرنا بالمشروع الذي تريد بناءه."
+        )
+      }}
+    </p>
+  </div>
+  <ck-programs [data]="catalog.programs" />
+</section>
+@if (catalog.alumni.length) {
+  <section class="wrap block-space">
+    <h2>{{ text("Success stories", "قصص النجاح") }}</h2>
+    @for (story of catalog.alumni; track story) {
+      <ck-story [story]="story" />
+    }
+  </section>
+}
+<section class="wrap block-space duo" id="faq" tabindex="-1">
+  <h2>{{ text("Frequently asked questions", "الأسئلة الشائعة") }}</h2>
+  <div>
+    @for (q of questions; track q[0]) {
+      <details name="faq">
+        <summary>
+          {{ text(q[0], q[1]) }} <ck-icon name="chevron-down" />
+        </summary>
+        <p>{{ text(q[2], q[3]) }}</p>
+      </details>
+    }
+  </div>
+</section>

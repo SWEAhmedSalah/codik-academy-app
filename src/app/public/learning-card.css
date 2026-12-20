@@ -1,0 +1,96 @@
+:host {
+  min-width: 0;
+}
+article {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: var(--small);
+  line-height: 1.7;
+}
+article:lang(ar) {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+img {
+  width: 100%;
+  aspect-ratio: 52/27;
+  object-fit: cover;
+}
+.copy {
+  padding: 18px 20px;
+}
+.format,
+.format span,
+summary,
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.format,
+.meta {
+  flex-wrap: wrap;
+}
+.format,
+summary {
+  justify-content: space-between;
+  font-weight: 700;
+}
+.format span {
+  color: var(--accent);
+}
+strong,
+.meta {
+  color: var(--muted);
+}
+h3 {
+  font-size: 1.25rem;
+  margin: 10px 0 6px;
+}
+.meta span + span::before {
+  content: "·";
+  margin-inline-end: 8px;
+}
+.completion {
+  margin-top: 12px;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  accent-color: var(--accent);
+}
+details {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  min-height: 44px;
+  transition: color var(--speed);
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover,
+details[open] summary {
+  color: var(--accent);
+}
+details[open] ck-icon {
+  transform: rotate(180deg);
+}
+ul {
+  display: flex;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+article ul li {
+  min-height: 28px;
+  font-weight: 500;
+  font-size: inherit;
+}

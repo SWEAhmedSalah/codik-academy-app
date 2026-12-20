@@ -1,0 +1,68 @@
+@let card = item();
+<article>
+  @if (card.image) {
+    <img loading="lazy" [src]="card.image" alt="" width="520" height="270" />
+  }
+  <div class="copy">
+    <div class="format">
+      <span><ck-icon [name]="card.kind" />{{ card.label }}</span>
+      @if (card.locked) {
+        <strong>{{ text("Locked", "مقفل") }}</strong>
+      } @else if (card.access) {
+        <strong>{{
+          text(accessLabels[card.access][0], accessLabels[card.access][1])
+        }}</strong>
+      }
+    </div>
+    <h3>
+      <bdi>{{ card.title }}</bdi>
+    </h3>
+    <div class="meta">
+      @if (card.level) {
+        <span>{{ card.level }}</span>
+      }
+      @if (card.kind === "route" && card.courses != null) {
+        <span>{{ count(card.courses) }} {{ text("courses", "دورات") }}</span>
+      }
+      @if (card.duration) {
+        <span>{{ card.duration }}</span>
+      }
+    </div>
+    @if (card.kind === "route" && card.progress != null && !card.locked) {
+      <div class="completion">
+        <span
+          >{{
+            card.progress >= 100
+              ? text("Completed", "مكتمل")
+              : card.progress > 0
+                ? text("In progress", "قيد التقدم")
+                : text("Not started", "لم يبدأ")
+          }}
+          · <bdi>{{ count(card.progress) }}%</bdi></span
+        >
+        <progress
+          max="100"
+          [value]="card.progress"
+          [attr.aria-label]="text('Progress for ', 'تقدّمك في ') + card.title"
+        ></progress>
+      </div>
+    }
+    @if (details.length) {
+      <details>
+        <summary>
+          {{ text("Details", "التفاصيل")
+          }}<span class="sr-only"> — {{ card.title }}</span
+          ><ck-icon name="chevron-down" />
+        </summary>
+        <ul>
+          @for (detail of details; track $index) {
+            <li>
+              <bdi>{{ detail }}</bdi>
+            </li>
+          }
+        </ul>
+      </details>
+    }
+    <ng-content />
+  </div>
+</article>

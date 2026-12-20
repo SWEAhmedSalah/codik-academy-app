@@ -1,0 +1,159 @@
+:host {
+  display: block;
+}
+.demo {
+  background: var(--panel);
+  text-align: center;
+  padding: 10px;
+}
+.hero {
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(var(--control) 0.85px, transparent 1px)
+    center/19px 19px;
+  mask-image: linear-gradient(90deg, transparent 32%, #000);
+  opacity: 0.25;
+}
+.hero:lang(ar):after {
+  transform: scaleX(-1);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 4%;
+  align-items: center;
+  padding-block: clamp(48px, 5vw, 80px);
+}
+.pitch .kicker {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.kicker span {
+  background: currentColor;
+  width: 30px;
+  height: 2px;
+}
+.pitch h1 {
+  margin: 20px 0;
+  line-height: 1.13;
+  font-size: clamp(2.35rem, 4.15vw, 3.65rem);
+  letter-spacing: -0.052em;
+}
+.pitch h1:lang(ar) {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+em {
+  color: var(--accent);
+  font-style: normal;
+}
+.intro {
+  font-size: clamp(1.04rem, 1.4vw, 1.2rem);
+  max-width: 44ch;
+}
+.cta {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.cta .action {
+  min-height: 50px;
+  padding-inline: 20px;
+  font-size: 15px;
+}
+.cta ck-icon:lang(ar) {
+  transform: scaleX(-1);
+}
+.block-space {
+  padding-block: clamp(32px, 4vw, 60px);
+  scroll-margin-top: 12px;
+}
+.block-space h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  margin-bottom: 16px;
+}
+.block-space h3 {
+  font-size: 1.12rem;
+}
+.block-space p {
+  max-width: 72ch;
+}
+.block-space + .block-space {
+  border-top: 1px solid var(--line);
+}
+.band {
+  background: var(--panel);
+  margin-block: 18px;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 9%;
+}
+.duo > div > p {
+  max-width: 37ch;
+}
+ck-path {
+  display: block;
+  margin-top: 24px;
+}
+@media (max-width: 980px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .split .pitch,
+  .split ck-lesson {
+    width: min(100%, 680px);
+    margin-inline: auto;
+  }
+  .pitch h1 {
+    font-size: clamp(2rem, 7vw, 3.75rem);
+  }
+  .hero:after {
+    mask-image: linear-gradient(transparent 35%, #000);
+  }
+  .duo {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .duo > div > p {
+    max-width: 65ch;
+  }
+}
+@media (max-width: 540px) {
+  .split {
+    padding-block: 34px;
+    gap: 26px;
+  }
+  .pitch h1 {
+    font-size: clamp(1.94rem, 9.3vw, 2.9rem);
+    margin: 14px 0;
+  }
+  .pitch .intro {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .cta {
+    margin-top: 20px;
+    gap: 8px;
+  }
+  .cta .action {
+    flex: auto;
+    padding: 10px 8px;
+    min-height: 46px;
+    font-size: 14px;
+  }
+  .cta ck-icon {
+    display: none;
+  }
+}

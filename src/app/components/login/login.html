@@ -1,70 +1,56 @@
-<div class="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-  <div class="sm:mx-auto sm:w-full sm:max-w-md flex flex-col items-center">
-
-    <!-- Logo -->
-    <div class="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-lg transform rotate-3 mb-2 shrink-0">
-      <svg class="w-8 h-8 text-white -rotate-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-      </svg>
+<section
+  class="wrap"
+  style="max-width: 420px; padding-block: clamp(48px, 10vh, 96px)"
+>
+  <h1 style="font-size: 2rem">{{ t.t("auth.welcomeBack") }}</h1>
+  <p class="mt-2 mb-8">{{ t.t("auth.loginSubtitle") }}</p>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
+    @if (errorMessage) {
+      <p role="alert" style="color: var(--error)">{{ errorMessage }}</p>
+    }
+    <div>
+      <label for="email" class="block mb-2">{{ t.t("auth.email") }}</label>
+      <input
+        id="email"
+        dir="ltr"
+        type="email"
+        autocomplete="username"
+        formControlName="email"
+        [placeholder]="t.t('auth.emailPlaceholder')"
+      />
+      @if (loginForm.get("email")?.invalid && loginForm.get("email")?.touched) {
+        <p role="alert" style="color: var(--error)">
+          {{ t.t("auth.emailError") }}
+        </p>
+      }
     </div>
-
-    <h2 class="mt-2 text-center text-3xl font-extrabold text-gray-900 tracking-tight">
-      {{ t.t('auth.welcomeBack') }}
-    </h2>
-    <p class="mt-2 text-center text-sm text-gray-600">
-      {{ t.t('auth.loginSubtitle') }}
-    </p>
-  </div>
-
-  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-    <div class="bg-white py-8 px-4 shadow-sm sm:rounded-2xl sm:px-10 border border-gray-100">
-
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
-
-        <!-- Error message -->
-        @if (errorMessage) {
-          <div class="bg-red-50 border border-red-100 text-red-600 text-sm px-4 py-3 rounded-lg font-medium">
-            {{ errorMessage }}
-          </div>
-        }
-
-        <!-- Email field -->
-        <div>
-          <label for="email" class="block text-sm font-medium text-gray-700">{{ t.t('auth.email') }}</label>
-          <div class="mt-1.5">
-            <input id="email" type="email" formControlName="email"
-              class="appearance-none block w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent sm:text-sm transition-all"
-              [placeholder]="t.t('auth.emailPlaceholder')">
-
-            @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
-              <p class="mt-1.5 text-xs text-red-500 font-medium">{{ t.t('auth.emailError') }}</p>
-            }
-          </div>
-        </div>
-
-        <!-- Password field -->
-        <div>
-          <label for="password" class="block text-sm font-medium text-gray-700">{{ t.t('auth.password') }}</label>
-          <div class="mt-1.5">
-            <input id="password" type="password" formControlName="password"
-              class="appearance-none block w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent sm:text-sm transition-all"
-              [placeholder]="t.t('auth.passwordPlaceholder')">
-
-            @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
-              <p class="mt-1.5 text-xs text-red-500 font-medium">{{ t.t('auth.passwordError') }}</p>
-            }
-          </div>
-        </div>
-
-        <!-- Sign in button -->
-        <div class="pt-2">
-          <button type="submit" [disabled]="isLoading || loginForm.invalid"
-            class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
-            {{ isLoading ? t.t('auth.signingIn') : t.t('auth.signIn') }}
-          </button>
-        </div>
-      </form>
-
+    <div>
+      <label for="password" class="block mb-2">{{
+        t.t("auth.password")
+      }}</label>
+      <input
+        id="password"
+        dir="ltr"
+        type="password"
+        autocomplete="current-password"
+        formControlName="password"
+        [placeholder]="t.t('auth.passwordPlaceholder')"
+      />
+      @if (
+        loginForm.get("password")?.invalid && loginForm.get("password")?.touched
+      ) {
+        <p role="alert" style="color: var(--error)">
+          {{ t.t("auth.passwordError") }}
+        </p>
+      }
     </div>
-  </div>
-</div>
+    <button
+      type="submit"
+      class="action primary"
+      style="width: 100%"
+      [disabled]="isLoading || loginForm.invalid"
+    >
+      {{ isLoading ? t.t("auth.signingIn") : t.t("auth.signIn") }}
+    </button>
+  </form>
+</section>

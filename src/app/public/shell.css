@@ -1,0 +1,209 @@
+.ck {
+  & .bar,
+  & nav,
+  & .tools,
+  & .account,
+  & .word,
+  & button,
+  & .action,
+  & footer a,
+  & li {
+    display: flex;
+    align-items: center;
+    gap: var(--s);
+  }
+  & .bar a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  & .bar {
+    min-height: 76px;
+    justify-content: space-between;
+    width: min(94%, 1440px);
+    font-size: var(--small);
+    font-weight: 650;
+  }
+  & header {
+    border-bottom: 1px solid var(--line);
+  }
+  & footer {
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+  & .word {
+    display: block;
+    width: 146px;
+    height: 46px;
+    overflow: hidden;
+    position: relative;
+    background: #090e18;
+    border-radius: 6px;
+  }
+  & .word img {
+    position: absolute;
+    max-width: none;
+    width: 218px;
+    left: -34px;
+    top: -50px;
+  }
+  & .sample-link {
+    color: var(--accent);
+    text-align: start;
+  }
+  & nav,
+  & .account {
+    gap: 22px;
+  }
+  & .tools button {
+    min-width: 44px;
+  }
+  & .tools .language {
+    padding-inline: 6px;
+  }
+  & .tools .account {
+    margin-left: 8px;
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+  & .find {
+    color: var(--muted);
+    padding-inline: 12px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  & .mobile {
+    display: none;
+  }
+  & dialog {
+    background: var(--panel);
+    color: var(--ink);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    width: min(92%, 480px);
+    margin: auto;
+    overscroll-behavior: contain;
+  }
+  & dialog::backdrop {
+    background: #020815aa;
+  }
+  & dialog .inside {
+    padding: clamp(20px, 4vw, 40px);
+  }
+  & dialog h2 {
+    padding-inline-end: 42px;
+    outline: none;
+  }
+  & dialog p {
+    margin-block: 12px 22px;
+  }
+  & dialog nav {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 20px;
+  }
+  & dialog nav > * {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    min-height: 48px;
+  }
+  & .dismiss {
+    position: absolute;
+    inset-inline-end: 12px;
+    top: 12px;
+    width: 44px;
+  }
+  & dialog.drawer {
+    margin: 0;
+    margin-inline-end: auto;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  & dialog:is(.explore, .search) {
+    width: min(94%, 960px);
+    margin: min(10vh, 90px) auto auto;
+    max-height: 85dvh;
+  }
+  & dialog .back {
+    color: var(--accent);
+    margin-block-end: 8px;
+  }
+  & .subjects {
+    overflow-y: auto;
+    max-height: min(48dvh, 400px);
+    overscroll-behavior: contain;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+  & li {
+    font-size: var(--small);
+    font-weight: 650;
+    min-height: 40px;
+  }
+  & li ck-icon {
+    color: var(--accent);
+  }
+  @media (max-width: 1199px) {
+    & .wide,
+    & .tools .wide {
+      display: none;
+    }
+    & .mobile {
+      display: flex;
+    }
+    & .find {
+      border: 0;
+      background: none;
+      padding: 0;
+      color: var(--ink);
+    }
+    & .bar {
+      min-height: 66px;
+    }
+  }
+  @media (max-width: 700px) {
+    & dialog .inside {
+      padding: 16px 20px;
+    }
+    & dialog p {
+      margin: 8px 0 14px;
+    }
+    & dialog .subjects {
+      max-height: 50dvh;
+      scrollbar-width: thin;
+    }
+    & .language ck-icon {
+      display: none;
+    }
+    & .tools {
+      gap: 2px;
+    }
+    & .word {
+      width: 122px;
+    }
+    & .word img {
+      width: 184px;
+      left: -29px;
+      top: -39px;
+    }
+    & dialog:is(.explore, .search) {
+      margin: 3vh auto;
+      max-height: 94dvh;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    --speed: 0ms;
+  }
+}
+body:has(.ck dialog[open]) {
+  overflow: hidden;
+}

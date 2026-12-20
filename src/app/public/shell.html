@@ -1,0 +1,275 @@
+<div class="ck" [class.day]="light()">
+  <a
+    class="skip"
+    href="#content"
+    (click)="$event.preventDefault(); content.focus()"
+    >{{ text("Skip to content", "انتقل إلى المحتوى") }}</a
+  >
+  <ng-template #brand
+    ><a class="word" aria-label="Codik Academy" routerLink="/" dir="ltr"
+      ><img
+        src="/codik/logo%20.png"
+        alt="Codik Academy"
+        width="1787"
+        height="1192" /></a
+  ></ng-template>
+  <ng-template #links>
+    <button
+      class="explore"
+      (click)="open(box, 'explore')"
+      aria-haspopup="dialog"
+    >
+      {{ text("Explore", "استكشف") }} <ck-icon name="chevron-down" />
+    </button>
+    @for (item of sections.slice(0, 3); track item[0]) {
+      <button (click)="jump(destinations[$index], box)">
+        {{ text(item[0], item[1]) }}
+      </button>
+    }
+  </ng-template>
+  <ng-template #account>
+    @if (role()) {
+      @if (role() !== admin) {
+        <a
+          routerLink="/student"
+          (click)="state.navigateTo('course'); box.close()"
+          >{{ text("My Learning", "تعلّمي") }}</a
+        >
+      }
+      <button
+        (click)="open(box, 'account')"
+        [attr.aria-label]="text('Profile menu', 'قائمة الحساب')"
+      >
+        <ck-icon name="user-round" /><span class="mobile">{{
+          text("My account", "حسابي")
+        }}</span>
+      </button>
+    } @else {
+      <a routerLink="/login" (click)="box.close()">{{
+        locale.t("auth.signIn")
+      }}</a>
+      <button class="action primary" (click)="open(box, 'info', 3)">
+        {{ text(sections[3][0], sections[3][1]) }}
+      </button>
+    }
+  </ng-template>
+  <header>
+    <div class="bar" dir="ltr">
+      <ng-container *ngTemplateOutlet="brand" />
+      <nav class="wide" [dir]="locale.isRTL ? 'rtl' : 'ltr'">
+        <ng-container *ngTemplateOutlet="links" />
+      </nav>
+      <div class="tools">
+        <button
+          class="find"
+          (click)="open(box, 'search')"
+          [attr.aria-label]="text('Search topics', 'ابحث في المجالات')"
+        >
+          <ck-icon name="search" /><span class="wide">{{
+            text("Search topics", "بحث")
+          }}</span>
+        </button>
+        <button class="language" (click)="locale.toggleLanguage()">
+          <ck-icon name="globe" />{{ text("العربية", "EN") }}
+        </button>
+        <button
+          class="theme"
+          (click)="theme()"
+          [attr.aria-label]="
+            light()
+              ? text('Dark mode', 'الوضع الداكن')
+              : text('Light mode', 'الوضع الفاتح')
+          "
+        >
+          <ck-icon [name]="light() ? 'moon' : 'sun'" />
+        </button>
+        <div class="wide account" [dir]="locale.isRTL ? 'rtl' : 'ltr'">
+          <ng-container *ngTemplateOutlet="account" />
+        </div>
+        <button
+          class="mobile"
+          (click)="open(box, 'drawer')"
+          [attr.aria-label]="text('Menu', 'القائمة')"
+        >
+          <ck-icon name="menu" />
+        </button>
+      </div>
+    </div>
+  </header>
+  <main #content id="content" tabindex="-1"><router-outlet /></main>
+  <footer>
+    <div class="foot wrap">
+      <div>
+        <ng-container *ngTemplateOutlet="brand" />
+        <p>{{ text("Learn. Practice. Build.", "تعلّم. تدرّب. ابنِ.") }}</p>
+      </div>
+      <div>
+        <h2>{{ text("Learning", "التعلّم") }}</h2>
+        <button (click)="jump('courses')">
+          {{ text("Explore Courses", "استكشف الدورات") }}
+        </button>
+        <button (click)="jump('paths')">
+          {{ text("Learning Paths", "مسارات التعلم") }}
+        </button>
+        <button (click)="jump('practice')">
+          {{ text("Practice", "تمارين البرمجة") }}
+        </button>
+      </div>
+      <div>
+        <h2>{{ text("Programs", "البرامج") }}</h2>
+        <button (click)="jump('programs')">
+          {{ text("Bootcamps", "البوتكامبات") }}
+        </button>
+        <button (click)="jump('mentoring')">
+          {{ text("Project mentorship", "إرشاد المشاريع") }}
+        </button>
+        <button (click)="open(box, 'info', 3)">
+          {{ text("Request Access", "اطلب الاشتراك") }}
+        </button>
+      </div>
+      <div>
+        <h2>{{ text("Support", "الدعم") }}</h2>
+        <button (click)="jump('faq')">
+          {{ text("FAQs", "الأسئلة الشائعة") }}
+        </button>
+        <a href="https://wa.me/201007654599"
+          >{{ text("Contact on WhatsApp", "تواصل عبر واتساب") }}
+          <ck-icon name="arrow-up-right"
+        /></a>
+        <div class="preferences">
+          <button (click)="locale.toggleLanguage()">
+            <ck-icon name="globe" />{{ text("العربية", "English") }}</button
+          ><button (click)="theme()">
+            <ck-icon [name]="light() ? 'moon' : 'sun'" />{{
+              light() ? text("Dark", "داكن") : text("Light", "فاتح")
+            }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <dialog
+    #box
+    (keydown.escape)="$event.preventDefault(); box.close()"
+    [class]="panel"
+    aria-labelledby="panel-title"
+    (click)="box === $event.target && box.close()"
+  >
+    <div class="inside">
+      <button
+        class="dismiss"
+        (click)="box.close()"
+        [attr.aria-label]="text('Close', 'إغلاق')"
+      >
+        <ck-icon name="x" />
+      </button>
+      @if (fromDrawer) {
+        <button class="back" (click)="open(box, 'drawer')">
+          {{ text("Back to menu", "العودة للقائمة") }}
+        </button>
+      }
+      @switch (panel) {
+        @case ("drawer") {
+          <h2 id="panel-title" tabindex="-1">{{ text("Menu", "القائمة") }}</h2>
+          <nav>
+            <ng-container *ngTemplateOutlet="links" /><ng-container
+              *ngTemplateOutlet="account"
+            />
+          </nav>
+        }
+        @case ("account") {
+          <h2 id="panel-title" tabindex="-1">
+            {{ text("My account", "حسابي") }}
+          </h2>
+          <nav>
+            <a
+              [routerLink]="role() === admin ? '/admin' : '/student'"
+              (click)="state.navigateTo('dashboard'); box.close()"
+              >{{
+                role() === admin
+                  ? text("Admin dashboard", "لوحة الإدارة")
+                  : text(
+                      "Student
+          dashboard",
+                      "لوحة الطالب"
+                    )
+              }}</a
+            >
+            @if (role() && role() !== admin) {
+              <a
+                routerLink="/student"
+                (click)="state.navigateTo('profile'); box.close()"
+                >{{ text("Profile", "الملف الشخصي") }}</a
+              >
+            }
+            <button (click)="logout(box)">
+              {{ text("Log out", "تسجيل الخروج") }}
+            </button>
+          </nav>
+          @if (failed) {
+            <p role="alert">
+              {{
+                text(
+                  "Could not sign out. Try again.",
+                  "تعذر تسجيل الخروج. حاول مرة
+        أخرى."
+                )
+              }}
+            </p>
+          }
+        }
+        @case ("info") {
+          <h2 id="panel-title" tabindex="-1">
+            {{ text(sections[section][0], sections[section][1]) }}
+          </h2>
+          <p>{{ text(sections[section][2], sections[section][3]) }}</p>
+          <a class="action primary" href="https://wa.me/201007654599"
+            >{{ text("Ask on WhatsApp", "استفسر عبر واتساب") }}
+            <ck-icon name="arrow-up-right"
+          /></a>
+        }
+        @default {
+          <h2 id="panel-title" tabindex="-1">
+            {{ text("Explore subjects", "استكشف المجالات") }}
+          </h2>
+          <p>
+            {{
+              text(
+                "Try a free programming sample. Other subjects are planned.",
+                "جرّب درسًا مجانيًا في البرمجة. المجالات الأخرى قيد التخطيط."
+              )
+            }}
+          </p>
+          <input
+            type="search"
+            [value]="query"
+            (input)="query = $any($event.target).value"
+            [placeholder]="text('Search subjects', 'ابحث في المجالات')"
+            [attr.aria-label]="text('Search subjects', 'ابحث في المجالات')"
+          />
+          <ul
+            class="subjects"
+            tabindex="0"
+            [attr.aria-label]="text('Subjects', 'المجالات')"
+            aria-live="polite"
+          >
+            @for (topic of matches; track topic[0]) {
+              <li>
+                @if (topic[0] === "terminal") {
+                  <button class="sample-link" (click)="jump('courses', box)">
+                    <ck-icon name="terminal" />{{ text(topic[1], topic[2]) }}
+                    <ck-icon name="arrow-up-right" />
+                  </button>
+                } @else {
+                  <ck-icon [name]="topic[0]" />{{ text(topic[1], topic[2]) }}
+                }
+              </li>
+            } @empty {
+              <li>{{ text("No matching subjects", "لا توجد نتائج") }}</li>
+            }
+          </ul>
+        }
+      }
+    </div>
+  </dialog>
+</div>

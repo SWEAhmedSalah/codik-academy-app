@@ -1,0 +1,177 @@
+@font-face {
+  font-family: Codik;
+  src: url("/codik/manrope-latin-wght-normal.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: CodikAR;
+  src: url("/codik/vazirmatn-arabic-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.ck {
+  --bg: #090e18;
+  --panel: #111a29;
+  --ink: #f7f9fc;
+  --muted: #a8b5c7;
+  --line: #2b3749;
+  --control: #74849b;
+  --lime: #bcf958;
+  --accent: var(--lime);
+  --error: #ffa7a7;
+  --s: 8px;
+  --m: 16px;
+  --l: 24px;
+  --xl: 48px;
+  --radius: 9px;
+  --shadow: 0 18px 64px #0003;
+  --speed: 160ms;
+  --small: 0.875rem;
+  --body: 1rem;
+  --title: 1.5rem;
+  --display: clamp(2.25rem, 4.4vw, 4rem);
+  color-scheme: dark;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--body);
+  &.day {
+    --bg: #f6f8fb;
+    --panel: white;
+    --ink: #101925;
+    --muted: #4d5a6a;
+    --line: #ced6df;
+    --control: #78869a;
+    --accent: #416709;
+    --error: #ad2336;
+    color-scheme: light;
+  }
+  &,
+  & * {
+    font-family: Codik, CodikAR, sans-serif;
+  }
+  & main {
+    flex: 1;
+    outline: none;
+  }
+  & .wrap,
+  & .bar {
+    width: min(90%, 1200px);
+    margin: auto;
+  }
+  & button,
+  & .action {
+    min-height: 44px;
+    justify-content: center;
+    transition:
+      color var(--speed),
+      background var(--speed);
+    font-weight: 650;
+  }
+  & button:hover:not(:disabled),
+  & a:hover {
+    color: var(--accent);
+  }
+  & button:active:not(:disabled),
+  & a.action:active {
+    transform: translateY(1px);
+    filter: brightness(0.92);
+  }
+  & button:disabled {
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px dashed var(--control);
+    cursor: not-allowed;
+  }
+  & .action {
+    border-radius: var(--radius);
+    padding: 10px 18px;
+    width: fit-content;
+    border: 1px solid var(--control);
+    font-size: var(--small);
+  }
+  &.day .primary:not(:disabled) {
+    border-color: #52771b;
+  }
+  & .primary {
+    background: var(--lime);
+    color: #10170b;
+    border-color: transparent;
+    font-weight: 800;
+  }
+  & .primary:hover:not(:disabled) {
+    background: #d5ff92;
+    color: #10170b;
+  }
+  & :is(input, select) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--muted);
+    background: var(--panel);
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    color: var(--ink);
+  }
+  & input::placeholder {
+    color: var(--muted);
+  }
+  & :is(a, button, input, select, summary, [tabindex="0"]):focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  & .skip {
+    position: absolute;
+    left: 10px;
+    top: -100px;
+    background: var(--panel);
+    padding: 12px;
+    z-index: 3;
+  }
+  & .skip:focus {
+    top: 12px;
+  }
+  & h1,
+  & h2,
+  & h3 {
+    font-weight: 800;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+  & h1 {
+    font-size: var(--display);
+  }
+  & h2 {
+    font-size: var(--title);
+  }
+  & :lang(en):is(h1, h2, h3) {
+    letter-spacing: -0.04em;
+  }
+  & p {
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  & :lang(ar):is(h1, h2, h3) {
+    line-height: 1.5;
+  }
+  & :lang(ar).kicker {
+    letter-spacing: normal;
+    font-size: var(--small);
+  }
+  & .kicker {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ck :is(button, a.action):active:not(:disabled) {
+    transform: none;
+  }
+}
