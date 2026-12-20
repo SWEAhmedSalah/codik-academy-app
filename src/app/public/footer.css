@@ -1,0 +1,38 @@
+.ck .foot {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+  gap: 28px;
+  padding: 44px 0 52px;
+  font-size: var(--small);
+}
+.ck .foot h2 {
+  font-size: 1rem;
+  color: var(--ink);
+  margin: 8px 0 12px;
+}
+.ck .foot p {
+  margin-top: 14px;
+}
+.ck .foot button,
+.ck .foot a {
+  min-height: 44px;
+  justify-content: start;
+  text-align: start;
+  font-weight: 500;
+}
+.ck .preferences {
+  display: flex;
+  gap: 16px;
+}
+@media (max-width: 850px) {
+  .ck .foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+@media (max-width: 540px) {
+  .ck .foot > div:first-child,
+  .ck .foot > div:last-child {
+    grid-column: 1/-1;
+  }
+}

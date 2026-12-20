@@ -1,0 +1,117 @@
+.wrap {
+  padding-top: clamp(38px, 5vw, 80px);
+  min-height: 68vh;
+}
+h1 {
+  margin: 8px 0;
+}
+h1 span,
+button[aria-pressed="true"] {
+  color: var(--accent);
+}
+:host .switches {
+  margin: 36px 0 28px;
+  border-bottom: 1px solid var(--line);
+  gap: clamp(10px, 3vw, 36px);
+  color: var(--muted);
+  font-size: var(--small);
+  flex-wrap: wrap;
+}
+.switches button {
+  padding-bottom: 10px;
+  border-bottom: 3px solid transparent;
+}
+.switches button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.heading,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-block: 20px;
+}
+.actions {
+  justify-content: start;
+}
+:host select {
+  padding: 8px 12px;
+  font-size: var(--small);
+  min-height: 44px;
+}
+.cards,
+.pair,
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--l);
+}
+.pair,
+.palette {
+  margin: 24px 0;
+}
+.palette {
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  font-size: var(--small);
+}
+.palette div div,
+.skeleton {
+  height: 84px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+section {
+  border-inline-start: 2px solid var(--line);
+  padding-inline: 20px;
+}
+section > * {
+  margin-block: 12px;
+}
+h3 {
+  font-size: 2rem;
+}
+.skeleton {
+  background: var(--line);
+}
+progress {
+  accent-color: var(--accent);
+  width: 100%;
+}
+.failure,
+[role="alert"] {
+  color: var(--error);
+}
+@media (max-width: 500px) {
+  :host .switches {
+    font-size: var(--small);
+    justify-content: space-between;
+    gap: 6px;
+  }
+  :host h2 {
+    font-size: 20px;
+  }
+  :host select {
+    max-width: 140px;
+  }
+}
+
+.cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.pair label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+small {
+  font-size: var(--small);
+}
+[role="status"] {
+  overflow-wrap: anywhere;
+}
+:host .switches button {
+  min-width: 44px;
+}

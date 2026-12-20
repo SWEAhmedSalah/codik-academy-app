@@ -1,0 +1,189 @@
+<div class="wrap">
+  <p class="kicker">
+    {{ text("Codik Academy / UI library", "أكاديمية كوديك / مكتبة الواجهة") }}
+  </p>
+  <h1>{{ text("Design system", "نظام التصميم") }}<span>.</span></h1>
+  <p>
+    {{
+      text(
+        "Development preview · All learning content is demonstration data.",
+        "معاينة للمطوّرين · جميع المواد التعليمية هنا أمثلة توضيحية."
+      )
+    }}
+  </p>
+  <nav class="switches" [attr.aria-label]="text('Examples', 'الأمثلة')">
+    @for (t of tabs; track t[0]) {
+      <button
+        [attr.aria-pressed]="tab === $index"
+        (click)="invalidEmail.set(false); tab = $index"
+      >
+        {{ text(t[0], t[1]) }}
+      </button>
+    }
+  </nav>
+  @switch (tab) {
+    @case (0) {
+      <div class="heading">
+        <h2>{{ text("Learning cards", "بطاقات التعلّم") }}</h2>
+        <label
+          ><span class="sr-only">{{ text("Format", "نوع المحتوى") }}</span
+          ><select [ngModel]="kind()" (ngModelChange)="kind.set($event)">
+            <option value="">{{ text("All formats", "كل الأنواع") }}</option>
+            @for (item of items; track item.kind) {
+              <option [value]="item.kind">{{ item.label }}</option>
+            }
+          </select></label
+        >
+      </div>
+      <div role="status" [class.sr-only]="!filter()">
+        {{ text("Results", "النتائج") }} · {{ results.length }}
+        @if (filter()) {
+          — <bdi>{{ filter() }}</bdi>
+        }
+      </div>
+      @if (filter() && results.length) {
+        <button (click)="reset()">
+          {{ text("Clear filters", "مسح الفلاتر") }}
+        </button>
+      }
+      <div class="cards">
+        @for (item of results; track item.kind) {
+          <ck-learning-card [item]="item" />
+        } @empty {
+          <p>
+            {{
+              text(
+                "No examples match your filters.",
+                "لا توجد أمثلة تطابق بحثك."
+              )
+            }}
+          </p>
+          <button class="action" (click)="reset()">
+            {{ text("Clear filters", "مسح الفلاتر") }}
+          </button>
+        }
+      </div>
+    }
+    @case (1) {
+      <h2>{{ text("Color palette", "لوحة الألوان") }}</h2>
+      <div class="palette" dir="ltr">
+        @for (color of palette; track color) {
+          <div>
+            <div [style.background]="'var(--' + color + ')'"></div>
+            {{ color }}
+          </div>
+        }
+      </div>
+      <h2>{{ text("Typography", "الخطوط") }}</h2>
+      <div class="pair">
+        <section dir="ltr" lang="en">
+          <h3>Engineering</h3>
+          <p>Learn by building real systems.</p>
+          <small>Manrope · 14 / 16 / 32</small>
+        </section>
+        <section dir="rtl" lang="ar">
+          <h3>هندسة البرمجيات</h3>
+          <p>
+            تعلّم بناء واجهات <bdi lang="en">REST API</bdi> باستخدام
+            <bdi lang="en">Spring Boot</bdi>.
+          </p>
+          <small>وزيرمتن · ١٤ / ١٦ / ٣٢</small>
+        </section>
+      </div>
+    }
+    @case (2) {
+      <h2>{{ text("Search demo cards", "البحث في البطاقات التجريبية") }}</h2>
+      <div class="pair">
+        <label
+          >{{ text("Search by title", "بحث بالعنوان")
+          }}<input
+            type="search"
+            [value]="filter()"
+            (input)="filter.set($any($event.target).value)"
+        /></label>
+        <label
+          >{{ text("Email example", "مثال للبريد الإلكتروني")
+          }}<input
+            dir="ltr"
+            type="email"
+            placeholder="student@example.com"
+            (input)="invalidEmail.set(!mail.validity.valid)"
+            [attr.aria-invalid]="invalidEmail()"
+            [attr.aria-describedby]="invalidEmail() ? 'mail-error' : null"
+            #mail
+          />
+          @if (invalidEmail()) {
+            <span role="alert" id="mail-error">{{
+              text("Enter a valid email", "أدخل بريدًا صحيحًا")
+            }}</span>
+          }
+        </label>
+      </div>
+      <div class="actions">
+        <button class="action primary" (click)="tab = 0">
+          {{ text("Show results", "اعرض النتائج") }} ({{ results.length }})
+        </button>
+        <button class="action" (click)="reset()">
+          {{ text("Reset filters", "إعادة الضبط") }}
+        </button>
+        <button (click)="tab = 1">
+          {{ text("View palette", "عرض الألوان") }}
+        </button>
+        <button
+          class="action"
+          [attr.aria-pressed]="saved()"
+          [attr.aria-label]="text('Bookmark this example', 'حفظ المثال')"
+          (click)="saved.set(!saved())"
+        >
+          <ck-icon [name]="saved() ? 'check' : 'bookmark'" />
+        </button>
+        <button class="action" disabled>
+          {{ text("Disabled", "غير متاح") }}
+        </button>
+      </div>
+    }
+    @case (3) {
+      <h2>{{ text("Access and progress", "الاشتراك والتقدّم") }}</h2>
+      <div class="pair">
+        @for (item of examples; track $index) {
+          <ck-learning-card [item]="item" />
+        }
+      </div>
+      <div class="pair">
+        <section>
+          <h2>{{ text("Loading", "جارٍ التحميل") }}</h2>
+          <div aria-busy="true" class="skeleton"></div>
+          <progress
+            value="60"
+            max="100"
+            [attr.aria-label]="text('Demo progress', 'مثال للتقدم')"
+          ></progress>
+        </section>
+        <section>
+          <h2>{{ text("No saved courses", "لا توجد دورات محفوظة") }}</h2>
+          <p>
+            {{
+              text(
+                "Saved courses will appear here.",
+                "ستظهر الدورات المحفوظة
+        هنا."
+              )
+            }}
+          </p>
+          <button class="action" (click)="reset(); tab = 0">
+            {{ text("Browse examples", "تصفّح الأمثلة") }}
+          </button>
+        </section>
+      </div>
+      <p class="failure">
+        {{
+          text(
+            "Example error · Content could not be loaded.",
+            "مثال لخطأ · تعذّر
+    تحميل المحتوى."
+          )
+        }}
+      </p>
+    }
+  }
+</div>
